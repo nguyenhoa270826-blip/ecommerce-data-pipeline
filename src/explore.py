@@ -8,7 +8,7 @@ print(df.duplicated().sum())  #Có bao nhiêu dòng bị trùng lặp
 df['InvoiceDate'] = pd.to_datetime(df['InvoiceDate'])  #Chuyển cột InvoiceDate sang kiểu datetime   
 print(df['InvoiceDate'].min())  #Ngày nhỏ nhất
 print(df['InvoiceDate'].max())  #Ngày lớn nhất
-cancelled=df[df['InvoiceDate'].astype(str).str.startswith('C')]  #Lọc ra các dòng bị hủy đơn hàng    
+cancelled=df[df['InvoiceNo'].astype(str).str.startswith('C')]  #Lọc ra các dòng bị hủy đơn hàng    
 negative_quantity=df[df['Quantity']<0]  #Lọc ra các dòng có số lượng âm
 negative_price=df[df['UnitPrice']<0]  #Lọc ra các dòng có giá âm    
 print(len(cancelled))   # Số lượng đơn hàng bị hủy
