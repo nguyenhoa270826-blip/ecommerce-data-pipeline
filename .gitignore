@@ -3,3 +3,5 @@ data/raw/*
 src/tempCodeRunnerFile.py
 __pycache__/
 *.pyc
+data/processed/*
+!data/processed/.gitkeep

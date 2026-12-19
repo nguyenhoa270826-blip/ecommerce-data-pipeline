@@ -40,3 +40,15 @@ Raw order data (CSV) -> Python/Pandas cleaning -> PostgreSQL star schema -> SQL 
 
 \- Cancelled orders / negative quantity / negative price: 9,288 / 10,624 / 2 rows
 
+## Data cleaning notes
+
+- Starting rows: 541,909
+- Removed exact duplicate rows: 5,268
+- Removed cancelled orders (InvoiceNo starting with C): 9,251
+- Removed rows with Quantity <= 0: 1,336
+- Removed rows with UnitPrice <= 0: 1,176
+- Kept rows with missing CustomerID for revenue analysis (132,186 rows); filled missing Description with "Unknown"
+- Added Revenue column (Quantity x UnitPrice)
+- Final rows / columns: 524,878 / 9
+- Total revenue: 10,642,110.80
+- Output: data/processed/online_retail_clean.csv (not committed)
