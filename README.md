@@ -17,8 +17,8 @@ Raw order data (CSV) -> Python/Pandas cleaning -> PostgreSQL star schema -> SQL 
 ## Roadmap
 
 - [x] Step 1: Explore raw order data with Pandas (shape, columns, missing values, duplicates)
-- [ ] Step 2: Clean data (types, dates, duplicates, cancelled orders)
-- [ ] Step 3: Design star schema: fact_orders, dim_product, dim_customer, dim_date
+- [X] Step 2: Clean data (types, dates, duplicates, cancelled orders)
+- [X] Step 3: Design star schema: fact_orders, dim_product, dim_customer, dim_date
 - [ ] Step 4: Load cleaned data into PostgreSQL
 - [ ] Step 5: SQL metrics: daily revenue, top products, repeat customers (window functions)
 - [ ] Step 6: Power BI dashboard + English README with pipeline diagram
@@ -52,3 +52,18 @@ Raw order data (CSV) -> Python/Pandas cleaning -> PostgreSQL star schema -> SQL 
 - Final rows / columns: 524,878 / 9
 - Total revenue: 10,642,110.80
 - Output: data/processed/online_retail_clean.csv (not committed)
+
+## Data warehouse design (star schema)
+
+Grain of `fact_orders`: one row = one product line in one invoice.
+
+- `fact_orders` (524,878 rows, 18,499 invoices): invoice_no, product_key, customer_key, date_key, invoice_date, quantity, unit_price, revenue
+- `dim_product` (3,922 products): product_key, stock_code, description
+- `dim_customer` (4,338 customers + 1 Unknown member): customer_key, customer_id, country
+- `dim_date` (374 calendar days, 305 with orders): date_key, full_date, year, month, month_name, quarter, day, day_of_week, day_name, is_weekend
+
+Rows with missing CustomerID (132,186) point to the Unknown customer
+(customer_key = -1) so revenue is never lost in joins.
+Special stock codes (POST, DOT, M, AMAZONFEE, ...) are kept so total
+revenue reconciles; they are excluded from product rankings.
+Table definitions: `sql/01_create_tables.sql`.

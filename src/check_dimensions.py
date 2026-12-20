@@ -1,0 +1,15 @@
+import pandas as pd
+df=pd.read_csv('data/processed/Online_Retail_clean.csv', parse_dates=['InvoiceDate']) 
+print('So dong du lieu: ',len(df))
+print('So hoa don khac nhau: ',df['InvoiceDate'].nunique()) #nunique() tra ve so luong gia tri khac nhau trong cot
+print('So ma san pham khac nhau: ',df['StockCode'].nunique()) 
+print('So khach hang khac nhau: ',df['CustomerID'].nunique()) 
+print('So quoc gia khac nhau: ',df['Country'].nunique())
+print("Số ngày khác nhau:", df["InvoiceDate"].dt.date.nunique())
+desc_per_product=df.groupby('StockCode')['Description'].nunique()
+print('So ma san pham co nhieu hon 1 mo ta',(desc_per_product >1).sum())
+print(desc_per_product.sort_values(ascending=False).head(5))
+country_per_customer=df.dropna(subset=['CustomerID']).groupby('CustomerID')['Country'].nunique()
+print('So quoc gia khac nhau cho mot khach hang: ',(country_per_customer > 1).sum())
+special_codes = df.loc[df["StockCode"].str.contains(r"^[A-Za-z]+$"), "StockCode"].unique()
+print("Mã sản phẩm chỉ gồm chữ cái:", sorted(special_codes))
